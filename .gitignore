@@ -1,0 +1,17 @@
+prove.ipynb
+
+*.toc
+*.aux
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+
+__pycache__/
+*.py[cod]
+
+*.so
+*.pyc
+*.pyo
+.vscode
