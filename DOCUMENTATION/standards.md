@@ -1,0 +1,9 @@
+- ordine: metti due spazi quando definisci una funzione, mettine tre quando definisci una nuova classe
+- functions:
+    - get_function used when we return a value
+    - set_function used when we set  value with non return
+- TODO is a keyword to sign what we have to do in a second moment. ctrl+shift+F global research
+- FIXME
+- BUG
+- NOTE (comment)
+- DOC when reference is still missing 
