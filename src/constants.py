@@ -3,7 +3,7 @@ from math import log, exp
 class GeneralConstants:
     def __init__(self, T):
         self.Q = 1.6021766340 * 10 ** -19 # Coulomb
-        self.kB = 8.617333262 * 10 ** -5 # eV K^-1
+        self.kB = 1.380649e-23  # J/K
         self.T = T
 
 
@@ -21,14 +21,14 @@ class SiliconConstants:
         self.E_C = -4.05 # eV  # DOC
         self.mu_n = 1350 # cm²/V·s # DOC
         self.mu_p = 480 # cm²/V·s # DOC
-        self.N_C = 2.8 * 10 ** 19 
-        self.N_V = 1.04 * 10 ** 19 
+        self.N_C = 2.8 * 10 ** 19   # cm^-3
+        self.N_V = 1.04 * 10 ** 19  # cm^-3
 
 
     @property
     def D_n(self):
         '''value in cm^2/s'''
-        return self.mu_n * self.constants.kBT / self.constants.Q
+        return self.mu_n * self.constants.kBT / self.constants.Q    # in cm²/s
 
 
     @property
@@ -52,7 +52,7 @@ class SiliconConstants:
     @property
     def n_i(self):
         '''value in cm^-3'''
-        return (self.N_C * self.N_V) ** 0.5 * exp(-self.E_gap / (2 * self.constants.kBT)) 
+        return (self.N_C * self.N_V) ** 0.5 * exp(-self.E_gap * self.constants.Q / (2 * self.constants.kBT)) 
 
 #################################################
 
@@ -63,10 +63,9 @@ class pSilicon(SiliconConstants):
         self.N_A = N_A
     
     @property
-    def Fermi(self):
+    def E_F(self):
         self.deltaE_p = self.constants.kBT * log(self.N_V/self.N_A)
-        self.E_F = self.deltaE_p + self.E_V
-        return self.E_F
+        return self.deltaE_p + self.E_V
 
 
 ################################################
@@ -78,7 +77,6 @@ class nSilicon(SiliconConstants):
 
 
     @property
-    def Fermi(self):
-        self.deltaE_n = self.constants.kBT * log(self.N_D/self.N_C)
-        self.E_F = self.deltaE_n + self.E_C
-        return self.E_F
+    def E_F(self):
+        deltaE_n = self.constants.kBT * log(self.N_D/self.N_C)
+        return deltaE_n + self.E_C
